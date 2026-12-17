@@ -135,7 +135,7 @@
       border-radius: 16px;
       padding: 13px 18px;
       font-weight: 600;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease, opacity 0.22s ease;
     }
 
     .btn-cdi:hover {
@@ -145,6 +145,12 @@
 
     .btn-cdi:active {
       transform: scale(0.98);
+    }
+
+    /* Estado de loading */
+    .is-loading {
+      pointer-events: none;
+      opacity: 0.82;
     }
 
     .btn-ifood {
@@ -260,6 +266,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-cdi btn-ifood d-flex align-items-center justify-content-between animate__animated animate__fadeInUp delay-1"
+            data-loading-link
           >
             <span class="d-flex align-items-center gap-3">
               <span class="icon-badge"><i class="fas fa-utensils"></i></span>
@@ -268,7 +275,8 @@
                 <small class="fw-normal opacity-75">Cardápio completo e delivery</small>
               </span>
             </span>
-            <i class="fas fa-chevron-right opacity-75"></i>
+            <span class="btn-arrow"><i class="fas fa-chevron-right opacity-75"></i></span>
+            <span class="spinner-border spinner-border-sm d-none btn-spinner" role="status" aria-label="Carregando"></span>
           </a>
 
           <!-- WhatsApp -->
@@ -277,6 +285,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-cdi btn-whatsapp d-flex align-items-center justify-content-between animate__animated animate__fadeInUp delay-2"
+            data-loading-link
           >
             <span class="d-flex align-items-center gap-3">
               <span class="icon-badge"><i class="fab fa-whatsapp"></i></span>
@@ -285,13 +294,15 @@
                 <small class="fw-normal opacity-75">(71) 99934-1863</small>
               </span>
             </span>
-            <i class="fas fa-chevron-right opacity-75"></i>
+            <span class="btn-arrow"><i class="fas fa-chevron-right opacity-75"></i></span>
+            <span class="spinner-border spinner-border-sm d-none btn-spinner" role="status" aria-label="Carregando"></span>
           </a>
 
           <!-- Telefone Fixo -->
           <a
             href="tel:+557136275996"
             class="btn btn-cdi btn-glass d-flex align-items-center justify-content-between animate__animated animate__fadeInUp delay-3"
+            data-loading-link
           >
             <span class="d-flex align-items-center gap-3">
               <span class="icon-badge text-warning"><i class="fas fa-phone-volume"></i></span>
@@ -300,7 +311,8 @@
                 <small class="fw-normal text-white-50">(71) 3627-5996</small>
               </span>
             </span>
-            <i class="fas fa-chevron-right text-white-50"></i>
+            <span class="btn-arrow"><i class="fas fa-chevron-right text-white-50"></i></span>
+            <span class="spinner-border spinner-border-sm text-warning d-none btn-spinner" role="status" aria-label="Carregando"></span>
           </a>
 
           <!-- Instagram -->
@@ -309,6 +321,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-cdi btn-glass d-flex align-items-center justify-content-between animate__animated animate__fadeInUp delay-4"
+            data-loading-link
           >
             <span class="d-flex align-items-center gap-3">
               <span class="icon-badge" style="color: #f77737;"><i class="fab fa-instagram"></i></span>
@@ -317,7 +330,8 @@
                 <small class="fw-normal text-white-50">@pizzariamarguerita_</small>
               </span>
             </span>
-            <i class="fas fa-chevron-right text-white-50"></i>
+            <span class="btn-arrow"><i class="fas fa-chevron-right text-white-50"></i></span>
+            <span class="spinner-border spinner-border-sm d-none btn-spinner" style="color: #f77737;" role="status" aria-label="Carregando"></span>
           </a>
 
           <!-- Localização -->
@@ -326,6 +340,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn-cdi btn-glass d-flex align-items-center justify-content-between animate__animated animate__fadeInUp delay-5"
+            data-loading-link
           >
             <span class="d-flex align-items-center gap-3">
               <span class="icon-badge text-info"><i class="fas fa-map-location-dot"></i></span>
@@ -334,7 +349,8 @@
                 <small class="fw-normal text-white-50">Abrir rota no Google Maps</small>
               </span>
             </span>
-            <i class="fas fa-chevron-right text-white-50"></i>
+            <span class="btn-arrow"><i class="fas fa-chevron-right text-white-50"></i></span>
+            <span class="spinner-border spinner-border-sm text-info d-none btn-spinner" role="status" aria-label="Carregando"></span>
           </a>
         </div>
 
@@ -342,12 +358,24 @@
         <div class="row g-2 mt-3 animate__animated animate__fadeInUp delay-6">
           <div class="col-6">
             <button type="button" id="btnSalvarContato" class="btn btn-outline-light btn-sm w-100 rounded-pill py-2">
-              <i class="fas fa-address-book me-1"></i> Salvar Contato
+              <span class="btn-label">
+                <i class="fas fa-address-book me-1"></i> Salvar Contato
+              </span>
+              <span class="btn-loading d-none">
+                <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                Salvando...
+              </span>
             </button>
           </div>
           <div class="col-6">
             <button type="button" id="btnCompartilhar" class="btn btn-outline-light btn-sm w-100 rounded-pill py-2">
-              <i class="fas fa-share-nodes me-1"></i> Compartilhar
+              <span class="btn-label">
+                <i class="fas fa-share-nodes me-1"></i> Compartilhar
+              </span>
+              <span class="btn-loading d-none">
+                <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                Abrindo...
+              </span>
             </button>
           </div>
         </div>
@@ -383,45 +411,98 @@
       toast.show();
     }
 
-    // 1. Baixar contato (.vcf) direto na agenda do celular
-    document.getElementById('btnSalvarContato').addEventListener('click', () => {
-      const vcard = [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        'FN:Pizzaria Marguerita',
-        'ORG:Pizzaria Marguerita',
-        'TEL;TYPE=CELL,VOICE:+5571999341863',
-        'TEL;TYPE=WORK,VOICE:+557136275996',
-        'URL:https://www.instagram.com/pizzariamarguerita_/',
-        'ADR;TYPE=WORK:;;Nova Alianca - Phoc I;Camacari;BA;;Brasil',
-        'END:VCARD'
-      ].join('\n');
+    // Controle de loading para botões de ação (<button>)
+    function setButtonLoading(btn, isLoading) {
+      btn.disabled = isLoading;
+      btn.classList.toggle('is-loading', isLoading);
+      btn.querySelector('.btn-label').classList.toggle('d-none', isLoading);
+      btn.querySelector('.btn-loading').classList.toggle('d-none', !isLoading);
+    }
 
-      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Pizzaria-Marguerita.vcf';
-      a.click();
-      URL.revokeObjectURL(url);
-      avisar('Contato da Pizzaria Marguerita salvo!');
+    // Controle de loading para links externos (<a>)
+    function setLinkLoading(link, isLoading) {
+      link.classList.toggle('is-loading', isLoading);
+      link.setAttribute('aria-busy', String(isLoading));
+      link.querySelector('.btn-arrow').classList.toggle('d-none', isLoading);
+      link.querySelector('.btn-spinner').classList.toggle('d-none', !isLoading);
+    }
+
+    function limparLinksLoading() {
+      document.querySelectorAll('[data-loading-link]').forEach(link => {
+        clearTimeout(link._loadingTimer);
+        setLinkLoading(link, false);
+      });
+    }
+
+    // Ativa spinner nos links principais sem bloquear a abertura de apps/abas no celular
+    document.querySelectorAll('[data-loading-link]').forEach(link => {
+      link.addEventListener('click', () => {
+        setLinkLoading(link, true);
+        clearTimeout(link._loadingTimer);
+        link._loadingTimer = setTimeout(() => setLinkLoading(link, false), 1600);
+      });
+    });
+
+    // Garante reset imediato ao retornar para o cartão depois de abrir WhatsApp/iFood/Maps
+    window.addEventListener('pageshow', limparLinksLoading);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) limparLinksLoading();
+    });
+
+    // 1. Baixar contato (.vcf) direto na agenda do celular
+    const btnSalvar = document.getElementById('btnSalvarContato');
+    btnSalvar.addEventListener('click', () => {
+      setButtonLoading(btnSalvar, true);
+
+      setTimeout(() => {
+        const vcard = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'FN:Pizzaria Marguerita',
+          'ORG:Pizzaria Marguerita',
+          'TEL;TYPE=CELL,VOICE:+5571999341863',
+          'TEL;TYPE=WORK,VOICE:+557136275996',
+          'URL:https://www.instagram.com/pizzariamarguerita_/',
+          'ADR;TYPE=WORK:;;Nova Alianca - Phoc I;Camacari;BA;;Brasil',
+          'END:VCARD'
+        ].join('\n');
+
+        const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Pizzaria-Marguerita.vcf';
+        a.click();
+        URL.revokeObjectURL(url);
+
+        setButtonLoading(btnSalvar, false);
+        avisar('Contato da Pizzaria Marguerita salvo!');
+      }, 450);
     });
 
     // 2. Compartilhar cartão (nativo no celular ou copia link no PC)
-    document.getElementById('btnCompartilhar').addEventListener('click', async () => {
+    const btnCompartilhar = document.getElementById('btnCompartilhar');
+    btnCompartilhar.addEventListener('click', async () => {
+      setButtonLoading(btnCompartilhar, true);
+
       const dados = {
         title: 'Pizzaria Marguerita',
         text: 'Peça sua pizza na Pizzaria Marguerita!',
         url: window.location.href
       };
 
-      if (navigator.share) {
-        try {
+      try {
+        if (navigator.share) {
           await navigator.share(dados);
-        } catch (_) {}
-      } else {
-        await navigator.clipboard.writeText(window.location.href);
-        avisar('Link copiado! Agora é só colar e enviar.');
+        } else {
+          await new Promise(resolve => setTimeout(resolve, 350));
+          await navigator.clipboard.writeText(window.location.href);
+          avisar('Link copiado! Agora é só colar e enviar.');
+        }
+      } catch (_) {
+        // Usuário cancelou o compartilhamento nativo
+      } finally {
+        setButtonLoading(btnCompartilhar, false);
       }
     });
   </script>
